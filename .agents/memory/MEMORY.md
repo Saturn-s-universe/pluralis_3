@@ -1,0 +1,1 @@
+- [Plural app auth pattern](plural-app-auth.md) — token Bearer dans localStorage "plural_token", setAuthTokenGetter via @workspace/api-client-react/custom-fetch (exports map requis dans package.json)

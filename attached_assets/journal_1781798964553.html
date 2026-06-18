@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style journal.css">
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <button class="menu-button" id="menuBtn">☰</button>
+        <a href="index.html" class="home-button">⌂</a>
+        <h1 id="journal-title"></h1>
+    </header>
+
+    <!-- MENU LATERAL -->
+    <nav class="sidebar" id="sidebar">
+    <button class="close-menu" id="closeMenu">⤾</button>
+    <a href="index.html">Dashboard</a>
+    <a href="membres.html">Membres</a>
+    <a href="journal.html" class="active">
+        <span class="star">✦</span> Journal
+    </a>
+    <a href="amis.html">Amis</a>
+    <a href="dossiers.html">Dossiers</a>
+    <a href="champs.html">Champs perso</a>
+    <a href="settings.html">Paramètres</a>
+    </nav>
+
+    <main class="journal-layout">
+
+    <!-- CALENDRIER -->
+    <section class="calendar-block">
+    <div class="calendar-header">
+        <button id="prevMonth">←</button>
+        <h2 id="monthLabel"></h2>
+        <button id="nextMonth">→</button>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- CALENDRIER - DAY MODAL -->
+    <div class="day-modal" id="dayModal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModal">⨯</button>
+        <h2 id="modalDate"></h2>
+        <div class="modal-body">
+
+            <!-- CALENDRIER - HUMEUR -->
+            <section class="feeling-block">
+            <h3>Humeur</h3>
+            <div class="feeling-input">
+                <input type="text" id="feelingInput" placeholder="Ajouter une humeur...">
+                <button id="addFeeling">+</button>
+            </div>
+            <ul id="feelingList"></ul>
+            </section>
+            
+            <!-- CALENDRIER - RENDEZ-VOUS -->
+            <section class="rdv-block">
+            <h3>Rendez-vous</h3>
+            <div class="rdv-input">
+                <input type="text" id="rdvInput" placeholder="Ajouter un rendez-vous...">
+                <button id="addRdv">+</button>
+            </div>
+            <ul id="rdvList"></ul>
+            </section>
+        </div>
+    </div>
+    </div>
+
+    <section class="todo-block">
+    <h3>To Do</h3>
+    <div class="todo-input">
+        <input type="text" id="todoInput" placeholder="Ajouter une tâche...">
+        <button id="addTodo">+</button>
+    </div>
+    <ul id="todoList"></ul>
+    </section>
+
+    <section class="calendar-visibility">
+        Visibilité calendrier
+    </section>
+
+    <section class="todo-visibility">
+        Visibilité To Do
+    </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
