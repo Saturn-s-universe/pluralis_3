@@ -1,6 +1,6 @@
 import { Router, Response } from "express";
 import { db, journalEntriesTable } from "@workspace/db";
-import { eq, and, like } from "drizzle-orm";
+import { eq, and, gte, lte } from "drizzle-orm";
 import { requireAuth, AuthRequest } from "../lib/auth";
 import { GetJournalEntryParams, UpsertJournalEntryBody, UpsertJournalEntryParams, ListJournalEntriesQueryParams } from "@workspace/api-zod";
 
@@ -14,10 +14,14 @@ router.get("/", async (req: AuthRequest, res: Response) => {
 
   let entries;
   if (params.success && params.data.month) {
+    // Filtre par mois : ex. "2026-06" → entre "2026-06-01" et "2026-06-31"
+    const debut = `${params.data.month}-01`;
+    const fin   = `${params.data.month}-31`;
     entries = await db.select().from(journalEntriesTable)
       .where(and(
         eq(journalEntriesTable.userId, userId),
-        like(journalEntriesTable.date, `${params.data.month}%`)
+        gte(journalEntriesTable.date, debut),
+        lte(journalEntriesTable.date, fin)
       ));
   } else {
     entries = await db.select().from(journalEntriesTable)
